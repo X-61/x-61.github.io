@@ -1,70 +1,77 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X-61 · Developer</title>
-<meta name="description" content="X-61 的开发者主页：开源项目、技术笔记与工程实践。">
+<title>X-61 — Backend &amp; Automation Developer</title>
+<meta name="description" content="Portfolio of X-61, a backend and automation developer. Playwright-based tooling, Python services, self-hosted infrastructure.">
 <style>
 :root{
-  --bg:#ffffff; --fg:#1a1a1a; --muted:#6b7280; --line:#e5e7eb;
-  --accent:#2563eb; --card:#f9fafb;
+  --bg:#ffffff; --fg:#16181d; --muted:#666c78; --line:#e6e8ec;
+  --accent:#2f6df6; --card:#fafbfc;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --bg:#0f1115; --fg:#e8eaed; --muted:#9aa0a6; --line:#252a33;
-         --accent:#6ea8fe; --card:#161a20; }
+  :root{ --bg:#0e1116; --fg:#e9ecf1; --muted:#98a0ae; --line:#232833;
+         --accent:#6f9dff; --card:#151a21; }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   background:var(--bg); color:var(--fg);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
-              "Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  line-height:1.7; -webkit-font-smoothing:antialiased;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+              "Helvetica Neue",Arial,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
-header{margin-bottom:48px}
-h1{font-size:30px;font-weight:600;letter-spacing:-0.02em;margin-bottom:10px}
-.sub{color:var(--muted);font-size:15px}
-.links{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
+.wrap{max-width:720px;margin:0 auto;padding:72px 24px 100px}
+h1{font-size:32px;font-weight:600;letter-spacing:-0.021em;margin-bottom:8px}
+.role{color:var(--accent);font-size:15px;font-weight:500;margin-bottom:18px}
+.intro{color:var(--muted);font-size:15.5px;max-width:60ch}
+.links{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px}
 .links a{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
-  color:var(--fg);text-decoration:none;font-size:13.5px;
-  transition:border-color .15s,background .15s;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 15px;border:1px solid var(--line);border-radius:999px;
+  color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:500;
+  transition:border-color .15s,color .15s;
 }
-.links a:hover{border-color:var(--accent);background:var(--card)}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
 h2{
-  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);margin:44px 0 18px;padding-bottom:10px;
+  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin:52px 0 20px;padding-bottom:11px;
   border-bottom:1px solid var(--line);
 }
 .proj{
-  padding:18px 20px;border:1px solid var(--line);border-radius:10px;
-  background:var(--card);margin-bottom:12px;
+  padding:20px 22px;border:1px solid var(--line);border-radius:11px;
+  background:var(--card);margin-bottom:13px;
 }
-.proj h3{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.proj h3{font-size:16px;font-weight:600;margin-bottom:7px}
 .proj h3 a{color:var(--fg);text-decoration:none}
 .proj h3 a:hover{color:var(--accent)}
-.proj p{color:var(--muted);font-size:14px}
-.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.proj p{color:var(--muted);font-size:14.2px;margin-bottom:11px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{
-  font-size:11.5px;padding:2px 9px;border-radius:4px;
+  font-size:11.5px;padding:2.5px 9px;border-radius:5px;
   background:var(--bg);border:1px solid var(--line);color:var(--muted);
+  font-weight:500;
 }
-dl{display:grid;grid-template-columns:110px 1fr;gap:12px 20px;font-size:14.5px}
+dl{display:grid;grid-template-columns:132px 1fr;gap:13px 22px;font-size:14.5px}
 dt{color:var(--muted)}
 dd{color:var(--fg)}
 dd a{color:var(--accent);text-decoration:none}
 dd a:hover{text-decoration:underline}
+.stack{display:flex;flex-wrap:wrap;gap:7px}
+.stack span{
+  font-size:13px;padding:4px 11px;border-radius:6px;
+  background:var(--card);border:1px solid var(--line);color:var(--fg);
+}
 footer{
-  margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+  margin-top:72px;padding-top:26px;border-top:1px solid var(--line);
   color:var(--muted);font-size:13px;
 }
+footer a{color:var(--accent);text-decoration:none}
 @media (max-width:600px){
-  .wrap{padding:44px 20px 72px}
-  h1{font-size:25px}
-  dl{grid-template-columns:1fr;gap:4px 0}
-  dt{margin-top:12px}
+  .wrap{padding:48px 20px 76px}
+  h1{font-size:26px}
+  dl{grid-template-columns:1fr;gap:3px 0}
+  dt{margin-top:14px}
 }
 </style>
 </head>
@@ -73,7 +80,12 @@ footer{
 
 <header>
   <h1>X-61</h1>
-  <p class="sub">后端开发 / 自动化工具 / 自建服务。关注实用工程实现，喜欢把重复劳动交给脚本。</p>
+  <p class="role">Backend &amp; Automation Developer</p>
+  <p class="intro">
+    I build backend services and automation tooling. Most of my work is Python and
+    JavaScript — scheduled jobs, browser automation with Playwright, data
+    collection pipelines, and self-hosted services I run and maintain myself.
+  </p>
   <div class="links">
     <a href="https://github.com/X-61">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -88,63 +100,75 @@ footer{
       </svg>
       GitHub
     </a>
-    <a href="mailto:">邮件</a>
+    <a href="mailto:13217780601@163.com">Email</a>
   </div>
 </header>
 
-<h2>项目</h2>
+<h2>Projects</h2>
 
 <div class="proj">
   <h3><a href="https://github.com/X-61/ai-goofish-monitor">ai-goofish-monitor</a></h3>
-  <p>基于 Playwright 与 AI 的闲鱼多任务实时监控与智能分析系统，内置后台管理界面，支持定时任务与条件筛选。</p>
+  <p>
+    A multi-task monitoring and analysis service. It schedules Playwright browser
+    sessions, extracts structured listing data, and runs rule-based plus
+    model-assisted scoring to surface items that match user-defined criteria.
+    Ships with an admin UI for managing tasks, filters, and run history.
+  </p>
   <div class="tags">
-    <span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">自动化</span>
-  </div>
-</div>
-
-<div class="proj">
-  <h3><a href="https://github.com/X-61/All-Defense-Tool">All-Defense-Tool</a></h3>
-  <p>攻防工具集合项目，覆盖信息收集、漏洞利用、内网横向与应急响应等环节的工具索引与使用说明。</p>
-  <div class="tags">
-    <span class="tag">安全工具</span><span class="tag">信息收集</span><span class="tag">工具索引</span>
+    <span class="tag">Python</span><span class="tag">Playwright</span>
+    <span class="tag">Task Scheduling</span><span class="tag">Admin UI</span>
   </div>
 </div>
 
 <div class="proj">
   <h3><a href="https://github.com/X-61/Open_Headset_Application">Open_Headset_Application</a></h3>
-  <p>耳机相关应用的开源实现，探索设备侧通信与前端交互结合的实现方式。</p>
+  <p>
+    An open-source desktop application for headset device control. Covers device
+    communication handling on the backend and a lightweight interface for status
+    and configuration.
+  </p>
   <div class="tags">
-    <span class="tag">开源</span><span class="tag">设备通信</span>
+    <span class="tag">Open Source</span><span class="tag">Device I/O</span>
+    <span class="tag">Desktop App</span>
   </div>
 </div>
 
-<h2>技术栈</h2>
-<dl>
-  <dt>主要语言</dt>
-  <dd>Python、JavaScript、HTML/CSS</dd>
-  <dt>自动化</dt>
-  <dd>Playwright、定时任务、数据采集与清洗</dd>
-  <dt>自建服务</dt>
-  <dd>Linux 服务器运维、Nginx 反向代理、内网服务暴露</dd>
-  <dt>版本控制</dt>
-  <dd>Git / GitHub，熟悉 Fork 工作流与 PR 协作</dd>
-</dl>
+<div class="proj">
+  <h3><a href="https://github.com/X-61">Web utility pages</a></h3>
+  <p>
+    Small static utilities I maintain for personal use — a recipe browser and a
+    lightweight pet-care tracker. Plain HTML and CSS, no build step, deployed on
+    GitHub Pages.
+  </p>
+  <div class="tags">
+    <span class="tag">HTML</span><span class="tag">CSS</span>
+    <span class="tag">Static Site</span>
+  </div>
+</div>
 
-<h2>关于这个站点</h2>
+<h2>Tech stack</h2>
+<div class="stack">
+  <span>Python</span><span>JavaScript</span><span>HTML / CSS</span>
+  <span>Playwright</span><span>REST APIs</span><span>Git</span>
+  <span>Nginx</span><span>Linux</span>
+</div>
+
+<h2>About this site</h2>
 <dl>
-  <dt>用途</dt>
-  <dd>个人开发者主页，汇总开源项目与技术方向</dd>
-  <dt>托管</dt>
-  <dd>GitHub Pages，由 <a href="https://github.com/X-61/x-61.github.io">x-61.github.io</a> 仓库驱动</dd>
-  <dt>技术</dt>
-  <dd>纯静态页面，无框架、无外部依赖，单文件 HTML</dd>
-  <dt>域名</dt>
-  <dd>通过 <a href="https://is-a.dev">is-a.dev</a> 免费子域服务绑定</dd>
+  <dt>Purpose</dt>
+  <dd>Personal developer portfolio — projects and technical background</dd>
+  <dt>Hosting</dt>
+  <dd>GitHub Pages, served from the
+    <a href="https://github.com/X-61/x-61.github.io">x-61.github.io</a> repository</dd>
+  <dt>Built with</dt>
+  <dd>Single-file static HTML. No framework, no external dependencies, no tracking.</dd>
+  <dt>Domain</dt>
+  <dd>Custom subdomain provided by <a href="https://is-a.dev">is-a.dev</a></dd>
 </dl>
 
 <footer>
-  © 2026 X-61 · 静态站点，源码位于
-  <a href="https://github.com/X-61/x-61.github.io" style="color:var(--accent);text-decoration:none">GitHub</a>
+  © 2026 X-61 · Source on
+  <a href="https://github.com/X-61/x-61.github.io">GitHub</a>
 </footer>
 
 </div>
