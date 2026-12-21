@@ -1,5 +1,8 @@
-# X-61
+# x-61.github.io
 
-Personal developer homepage, served by GitHub Pages.
+固定入口，直接跳转到技术支持工单系统。
 
-Live: https://x-61.is-a.dev
+- 访问 https://x-61.github.io/ 会自动跳转到 http://8.163.77.220/
+- 服务器 IP 变更时，只需修改 `index.html` 里的地址
+
+原来放在这里的开发者作品集已下线。
