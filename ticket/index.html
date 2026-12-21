@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术支持工单系统</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="http://8.163.77.220/">
+<meta http-equiv="refresh" content="0; url=http://8.163.77.220/">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background: #0e1116; color: #e9ecf1;
+  }
+  .box { text-align: center; padding: 24px; max-width: 560px; }
+  .title { font-size: 20px; font-weight: 600; margin-bottom: 14px; }
+  .hint { font-size: 14px; color: #98a0ae; line-height: 1.7; }
+  a { color: #6f9dff; text-decoration: none; word-break: break-all; }
+  a:hover { text-decoration: underline; }
+  .spinner {
+    width: 28px; height: 28px; margin: 0 auto 18px;
+    border: 3px solid rgba(111,157,255,.25);
+    border-top-color: #6f9dff;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="title">正在跳转到技术支持工单系统…</div>
+    <p class="hint">
+      如果没有自动跳转，请点击
+      <a id="link" href="http://8.163.77.220/">http://8.163.77.220/</a>
+    </p>
+    <p class="hint">当前地址仅作固定入口，服务器地址变更后此页会自动跟随更新。</p>
+  </div>
+  <script>
+    // 双保险：meta refresh 之外再用 JS 跳一次（某些浏览器/代理会忽略 meta）
+    (function () {
+      var target = "http://8.163.77.220/";
+      setTimeout(function () { window.location.replace(target); }, 0);
+    })();
+  </script>
+</body>
+</html>
